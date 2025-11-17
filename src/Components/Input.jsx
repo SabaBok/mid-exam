@@ -42,8 +42,8 @@ export default function Input({ setAge }) {
 			let ageMonth = (newDate.getMonth() + 1) - month
 			let ageDay = newDate.getDate() - day
 
-			if(ageDay < 0) {ageDay = day - newDate.getDate(); ageMonth--}
-			if(ageMonth < 0) { ageMonth = (newDate.getMonth() + 1); ageYear--}
+			if(ageDay < 0) {ageDay = newDate.getDate() - day; ageMonth++}
+			if(ageMonth < 0) { ageMonth = ageMonth - (newDate.getMonth() + 1); ageYear++}
 			//console.log(ageYear, ageMonth, ageDay)
 			setAge({
 				year: ageYear,
